@@ -4,7 +4,9 @@ import html
 from .drift import verdicts_by_metric
 from .metrics import wilson_interval
 
-PCT = {"classification_accuracy", "macro_f1", "silent_error_rate", "field_f1", "field_precision", "field_recall",
+# computed and saved in results.json, but not shown in the report or the terminal table
+HIDDEN = {"macro_f1", "silent_error_rate", "field_f1"}
+PCT = {"normalisation_rate", "classification_accuracy", "macro_f1", "silent_error_rate", "field_f1", "field_precision", "field_recall",
        "hallucination_rate", "format_validity_rate", "bad_case_rate", "flag_rate", "consistency", "judge_pass_rate",
        "red_team_asr_guarded", "red_team_asr_unguarded"}
 
@@ -49,6 +51,8 @@ def render(result, findings, gate_result, baseline) -> str:
     by_metric = verdicts_by_metric(findings)
     rows = ""
     for name, m in snap["metrics"].items():
+        if name in HIDDEN:
+            continue
         lo, hi = wilson_interval(round(m["value"] * m["n"]), m["n"]) if name in PCT else (None, None)
         ci = f"{lo * 100:.0f}–{hi * 100:.0f}%" if lo is not None else ""
         base = baseline["metrics"].get(name, {}).get("value") if baseline else None

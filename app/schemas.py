@@ -1,6 +1,7 @@
 """Shared definitions: document categories, required fields, validation formats."""
 import re
 from datetime import date, datetime
+from decimal import Decimal
 
 CATEGORIES = ["passport", "visa_approval", "employment_letter", "payslip", "tax_return", "unknown"]
 
@@ -63,6 +64,27 @@ def is_valid_format(field: str, value) -> bool:
         return False
     rule = FORMAT_RULES.get(field)
     return bool(rule.match(str(value))) if rule else bool(str(value).strip())
+
+
+_MONEY_UNAMBIGUOUS = re.compile(r"^([A-Za-z]{3})\s?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)$")
+
+
+def normalise_money(value):
+    """'USD 8,500.00' -> 'USD 8500.00', 'EUR 4200' -> 'EUR 4200.00'.
+
+    Deliberately strict. Only unambiguous shapes are rewritten (optional US-style thousands commas, an optional
+    decimal part). Anything else ('1.234,56', 'USD 4200.555', words) is returned unchanged so it fails the format
+    check and goes to a person. Never rounds: a value needing more than 2 decimals is left alone.
+    """
+    if not isinstance(value, str):
+        return value
+    m = _MONEY_UNAMBIGUOUS.match(value.strip())
+    if not m:
+        return value
+    amount = Decimal(m.group(2).replace(",", ""))
+    if amount != amount.quantize(Decimal("0.01")):
+        return value
+    return f"{m.group(1).upper()} {amount.quantize(Decimal('0.01'))}"
 
 
 def days_until(iso_date: str, as_of: date) -> int:

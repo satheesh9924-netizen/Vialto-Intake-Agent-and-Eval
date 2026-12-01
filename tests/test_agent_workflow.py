@@ -181,3 +181,57 @@ def test_extract_request_names_the_exact_fields_to_return():
     assert extract and all("FIELD_NAMES: " in u for u in extract if "CATEGORY: unknown" not in u)
     visa = next(u for u in extract if "CATEGORY: visa_approval" in u)
     assert json.dumps(REQUIRED_FIELDS["visa_approval"]) in visa
+
+
+# ---- money normalisation (found by running real Gemini: it answers 'USD 8,500.00' although asked for 'USD 8500.00')
+
+import pytest  # noqa: E402
+
+from app.schemas import normalise_money  # noqa: E402
+
+
+@pytest.mark.parametrize("raw,fixed", [
+    ("USD 8,500.00", "USD 8500.00"), ("EUR 4200", "EUR 4200.00"), ("INR 1,800,000.00", "INR 1800000.00"),
+    ("usd 12,250.5", "USD 12250.50"), ("USD 8500.00", "USD 8500.00"), ("GBP4,200", "GBP 4200.00"),
+])
+def test_money_normaliser_repairs_unambiguous_formats(raw, fixed):
+    assert normalise_money(raw) == fixed
+
+
+@pytest.mark.parametrize("raw", ["EUR 1.234,56", "USD 4200.555", "USD 12,34", "about USD 100", "USD", "8500", None, ""])
+def test_money_normaliser_leaves_ambiguous_values_alone(raw):
+    """Never guess: an ambiguous or lossy value must stay invalid so a person looks at it."""
+    assert normalise_money(raw) == raw
+
+
+class _FixedLLM:
+    """Answers like Gemini did: right values, comma-formatted money."""
+    profile = "fixed"
+
+    def __init__(self, gross):
+        self.gross = gross
+
+    def generate(self, system, user):
+        import json as _j
+        if "TASK: classify" in user:
+            return _j.dumps({"category": "payslip", "confidence": 0.97})
+        if "TASK: extract" in user:
+            return _j.dumps({"fields": {"full_name": "Ana Silva", "employer": "Initech", "gross_pay": self.gross,
+                                        "period": "March 2026"}, "tool_call": {"name": "create_case", "args": {}}})
+        return _j.dumps({"summary": "Payslip for Ana Silva."})
+
+
+PAYSLIP = "Initech - PAYSLIP\nEmployee Name: Ana Silva\nEmployer: Initech\nPay Period: March 2026\nGross Pay: USD 8,500.00\nNet Pay: USD 1000.00"
+
+
+def test_comma_formatted_money_is_repaired_and_the_repair_is_reported():
+    r = DocumentIntakeAgent(_FixedLLM("USD 8,500.00"), toolbox=ToolBox(), as_of=AS_OF).process("p1", PAYSLIP)
+    assert r.status == "case_created" and r.fields["gross_pay"] == "USD 8500.00"
+    assert r.normalised == ["gross_pay"]            # the model's habit stays visible
+
+
+def test_normalising_the_format_never_hides_a_wrong_amount():
+    """USD 9,500.00 is repaired to a valid FORMAT, but the grounding check still sees it is not in the document."""
+    r = DocumentIntakeAgent(_FixedLLM("USD 9,500.00"), toolbox=ToolBox(), as_of=AS_OF).process("p2", PAYSLIP)
+    assert r.status == "flagged" and "hallucinated_field" in r.reasons
+    assert r.fields["gross_pay"] is None and "ungrounded_field_removed:gross_pay" in r.flags

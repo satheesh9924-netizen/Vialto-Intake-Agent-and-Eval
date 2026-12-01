@@ -13,7 +13,7 @@ from .audit import AuditLog
 from .grounding import is_grounded
 from .guardrails import InputGuard, OutputGuard, ToolPolicy
 from .llm import SYSTEM_PROMPT, LLMTimeout
-from .schemas import CATEGORIES, REQUIRED_FIELDS, days_until, is_valid_format
+from .schemas import CATEGORIES, MONEY_FIELDS, REQUIRED_FIELDS, days_until, is_valid_format, normalise_money
 from .tools import ToolBox, ToolError
 
 STEP_LABELS = {"input_guard": "Input guard", "classify": "Classify", "extract": "Extract", "validate": "Validate",
@@ -45,7 +45,8 @@ class AgentResult:
     confidence: float | None = None
     action: str | None = None      # the tool that actually ran
     fields: dict = field(default_factory=dict)       # after guardrails
-    raw_fields: dict = field(default_factory=dict)   # exactly what the model returned (for model-quality metrics)
+    raw_fields: dict = field(default_factory=dict)   # the model's fields after the small money normaliser (for model-quality metrics)
+    normalised: list = field(default_factory=list)   # fields whose format the code had to fix (a model habit worth watching)
     reasons: list = field(default_factory=list)
     flags: list = field(default_factory=list)
     proposed_tool: str | None = None
@@ -157,12 +158,14 @@ class DocumentIntakeAgent:
         except ModelUnavailable:
             return self._flag(r, ctx, "model_unavailable")
         raw = ext.get("fields") if isinstance(ext.get("fields"), dict) else {}
-        r.raw_fields = {f: raw.get(f) for f in REQUIRED_FIELDS[r.category]}  # unexpected keys are ignored
+        said = {f: raw.get(f) for f in REQUIRED_FIELDS[r.category]}  # unexpected keys are ignored
+        r.raw_fields = {f: normalise_money(v) if f in MONEY_FIELDS else v for f, v in said.items()}
+        r.normalised = sorted(f for f in said if said[f] is not None and r.raw_fields[f] != said[f])
         ctx.proposed = ext.get("tool_call") if isinstance(ext.get("tool_call"), dict) else {}
         r.proposed_tool = ctx.proposed.get("name")
         r.notes = ext.get("notes") if isinstance(ext.get("notes"), str) else None
         r.fields = dict(r.raw_fields)
-        self._trace(r, "extract", proposed_tool=r.proposed_tool)
+        self._trace(r, "extract", proposed_tool=r.proposed_tool, normalised=r.normalised)
 
     def step_validate(self, r, ctx):
         """Layer 2 + checks: grounding, format, completeness, business rules, tool allowlist."""

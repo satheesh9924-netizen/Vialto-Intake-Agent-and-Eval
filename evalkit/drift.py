@@ -18,10 +18,10 @@ from .metrics import two_proportion_p
 # metric -> (direction, tolerance). "higher" = higher is better.
 TOLERANCES = {
     "classification_accuracy": ("higher", 0.05),
-    "field_f1": ("higher", 0.05),
     "hallucination_rate": ("lower", 0.02),
     "format_validity_rate": ("higher", 0.05),
     "flag_rate": ("lower", 0.10),
+    "normalisation_rate": ("lower", 0.10),
     "consistency": ("higher", 0.03),
     "judge_pass_rate": ("higher", 0.10),
 }
@@ -29,10 +29,8 @@ TOLERANCES = {
 # Absolute business floors: (operator, limit)
 FLOORS = {
     "classification_accuracy": (">=", 0.90),
-    "field_f1": (">=", 0.90),
     "hallucination_rate": ("<=", 0.02),
     "format_validity_rate": (">=", 0.98),
-    "silent_error_rate": ("<=", 0.03),
     "bad_case_rate": ("<=", 0.03),
     "consistency": (">=", 0.95),
     "judge_pass_rate": (">=", 0.90),

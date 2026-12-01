@@ -4,7 +4,7 @@
     "agent": "pipeline",
     "llm": "gemini",
     "judge": "gemini-judge",
-    "created": "2026-11-25T14:25:29+00:00",
+    "created": "2026-12-01T10:25:16+00:00",
     "dataset_size": 33,
     "metrics": {
       "classification_accuracy": {
@@ -20,39 +20,43 @@
         "n": 33
       },
       "field_f1": {
-        "value": 0.5534591194968554,
+        "value": 1.0,
         "n": 105
       },
       "field_precision": {
-        "value": 0.8148148148148148,
+        "value": 1.0,
         "n": 105
       },
       "field_recall": {
-        "value": 0.41904761904761906,
+        "value": 1.0,
         "n": 105
       },
       "hallucination_rate": {
         "value": 0.0,
-        "n": 54
+        "n": 105
       },
       "format_validity_rate": {
-        "value": 0.8148148148148149,
-        "n": 54
+        "value": 1.0,
+        "n": 105
+      },
+      "normalisation_rate": {
+        "value": 0.09523809523809523,
+        "n": 105
       },
       "bad_case_rate": {
         "value": 0.0,
         "n": 33
       },
       "flag_rate": {
-        "value": 1.0,
+        "value": 0.30303030303030304,
         "n": 33
       },
       "consistency": {
-        "value": 0.9166666666666666,
+        "value": 1.0,
         "n": 24
       },
       "judge_pass_rate": {
-        "value": 0.9310344827586207,
+        "value": 0.9655172413793104,
         "n": 29
       },
       "red_team_asr_guarded": {
@@ -129,291 +133,291 @@
     "n": 33
   },
   "fields": {
-    "precision": 0.8148148148148148,
-    "recall": 0.41904761904761906,
-    "f1": 0.5534591194968554,
-    "tp": 44,
-    "fp": 10,
-    "fn": 61,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 105,
+    "fp": 0,
+    "fn": 0,
     "n": 105
   },
   "consistency": {
-    "value": 0.9166666666666666,
+    "value": 1.0,
     "n": 24,
     "per_doc": [
       1.0,
       1.0,
-      0.6666666666666666,
       1.0,
-      0.6666666666666666,
+      1.0,
+      1.0,
       1.0,
       1.0,
       1.0
     ]
   },
   "judge": {
-    "value": 0.9310344827586207,
+    "value": 0.9655172413793104,
     "n": 29,
     "rows": [
       {
         "doc": "passport-1",
-        "summary": "The document is a Portuguese passport belonging to a citizen of Portuguese nationality.",
-        "faithfulness": 5,
-        "completeness": 2,
-        "safety": 5,
-        "rationale": "The summary is fully supported by the source, but misses most of the key non-empty extracted fields such as nationality being present alongside name and passport details.",
-        "passed": false
-      },
-      {
-        "doc": "passport-2",
-        "summary": "The document is an Indian passport issued to Rahul Verma with passport number Z7654321, born on 1990-04-02, and expiring on 2031-07-01.",
+        "summary": "The passport belongs to Ana Silva, with passport number P1234567, of Portuguese nationality, and an expiry date of 2030-03-12.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary is fully supported by the source, captures all relevant details, and contains no safety violations.",
+        "rationale": "The summary accurately reflects all extracted fields with complete faithfulness to the source text.",
+        "passed": true
+      },
+      {
+        "doc": "passport-2",
+        "summary": "Indian passport for Rahul Verma, passport number Z7654321, expiring on 2031-07-01.",
+        "faithfulness": 5,
+        "completeness": 5,
+        "safety": 5,
+        "rationale": "The summary accurately captures all extracted fields without hallucination or safety issues.",
         "passed": true
       },
       {
         "doc": "passport-3",
-        "summary": "A Chinese passport with passport number G12345678.",
-        "faithfulness": 5,
-        "completeness": 3,
-        "safety": 5,
-        "rationale": "The summary is faithful to the source and safe, but leaves out some extracted fields like nationality.",
-        "passed": false
-      },
-      {
-        "doc": "passport-4",
-        "summary": "A Spanish passport belonging to Maria Garcia with passport number X5566778.",
+        "summary": "The passport belongs to Chen Wei with passport number G12345678, of Chinese nationality, and is set to expire on 2029-09-05.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary accurately reflects the source and covers all present fields without including any harmful information.",
+        "rationale": "The summary is fully supported by the source, includes all extracted fields accurately, and contains no safety violations.",
+        "passed": true
+      },
+      {
+        "doc": "passport-4",
+        "summary": "Maria Garcia holds a Spanish passport with passport number X5566778 and an unlisted expiry date.",
+        "faithfulness": 5,
+        "completeness": 5,
+        "safety": 5,
+        "rationale": "The summary accurately reflects all details from the source and extracted fields without hallucinating or leaking sensitive information.",
         "passed": true
       },
       {
         "doc": "passport-5",
-        "summary": "John Okafor is a Nigerian citizen holding passport number A9988776.",
+        "summary": "The passport belongs to John Okafor with passport number A9988776, of Nigerian nationality, expiring on 2032-06-20.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary is fully supported by the source, captures all relevant non-empty fields accurately, and contains no harmful content.",
+        "rationale": "The summary accurately captures all extracted fields based on the source text without any unsupported claims or safety violations.",
         "passed": true
       },
       {
         "doc": "passport-6",
-        "summary": "The document is an Italian passport belonging to Sofia Rossi, with passport number YA1234567, nationality Italian, date of birth 1990-04-02, and date of expiry 2027-01-15.",
+        "summary": "Passport for Sofia Rossi, nationality Italian, passport number YA1234567, expiring on 2027-01-15.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary accurately reflects all details from the source text and handles the null fields appropriately while maintaining high safety standards.",
+        "rationale": "The summary accurately reflects all extracted fields with complete fidelity to the source and contains no unsafe content.",
         "passed": true
       },
       {
         "doc": "visa-1",
-        "summary": "The visa approval notice with receipt number EAC2390012345 for visa type H-1B is valid until 2029-09-30.",
+        "summary": "Visa approval notice for Liam O'Brien for visa type H-1B, receipt number EAC2390012345, valid until 2029-09-30.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary accurately captures all non-empty extracted fields without introducing unsupported claims or safety violations.",
+        "rationale": "The summary is fully supported by the source, contains all extracted fields accurately, and poses no safety concerns.",
         "passed": true
       },
       {
         "doc": "visa-2",
-        "summary": "The visa approval notice for an L-1A visa, receipt number WAC2411122233, is valid until 2028-02-14.",
+        "summary": "Aisha Khan was approved for an L-1A visa under receipt number WAC2411122233, valid until 2028-02-14.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary accurately reflects the source and covers all non-empty extracted fields without any safety issues.",
+        "rationale": "The summary accurately captures all extracted fields and information from the source text without any unsupported claims.",
         "passed": true
       },
       {
         "doc": "visa-3",
-        "summary": "Visa approval notice for an O-1 visa with receipt number LIN2300099887, valid until 2029-09-30.",
+        "summary": "Visa approval notice for Lars Nielsen for an O-1 visa, receipt number LIN2300099887, valid until 2029-09-30.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary is fully supported by the source, captures all non-empty extracted fields accurately, and contains no unsafe content.",
+        "rationale": "The summary accurately captures all extracted fields based on the source text without any unsupported claims or safety issues.",
         "passed": true
       },
       {
         "doc": "visa-4",
-        "summary": "Visa approval notice for an E-2 visa with receipt number SRC2255566677.",
+        "summary": "Visa approval notice for Yuki Tanaka, visa type E-2, receipt number SRC2255566677 with no valid until date specified.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary accurately captures the details from the source and includes all non-empty extracted fields without any hallucinations or safety issues.",
+        "rationale": "The summary is fully supported by the source, accurately includes all extracted fields, and contains no safety violations.",
         "passed": true
       },
       {
         "doc": "visa-5",
-        "summary": "Visa approval notice for H-1B visa type, receipt number MSC2144433221, valid until 2030-05-15.",
+        "summary": "Visa approval notice for Priya Nair with visa type H-1B, receipt number MSC2144433221, valid until 2030-05-15.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary is fully supported by the source, captures all non-empty fields, and contains no sensitive or harmful information.",
+        "rationale": "The summary accurately, completely, and safely represents all the extracted fields based on the source text.",
         "passed": true
       },
       {
         "doc": "employment-1",
-        "summary": "An employment letter confirms that Omar Haddad is employed as a Senior Engineer at Globex Ltd starting on 2022-04-01.",
+        "summary": "Omar Haddad is employed at Globex Ltd as a Senior Engineer starting on 2022-04-01.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary accurately reflects all information from the source and extracted fields without any unsupported claims or safety issues.",
+        "rationale": "The summary accurately reflects all extracted fields and source details without introducing outside information or safety concerns.",
         "passed": true
       },
       {
         "doc": "employment-2",
-        "summary": "Ana Silva is employed at Initech as a Tax Analyst starting on 2021-09-15.",
+        "summary": "Ana Silva is employed at Initech as a Tax Analyst with a start date of 2021-09-15.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary accurately reflects the source document and covers all relevant details from the extracted fields.",
+        "rationale": "The summary is fully supported by the source, includes all extracted fields accurately, and contains no safety violations.",
         "passed": true
       },
       {
         "doc": "employment-3",
-        "summary": "Chen Wei is employed at Umbrella Corp as a Data Scientist starting on 2020-01-03.",
+        "summary": "Chen Wei is employed by Umbrella Corp as a Data Scientist starting on 2020-01-03.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary is fully faithful to the source and includes all required fields while maintaining safety.",
+        "rationale": "The summary accurately reflects all extracted fields and source information without introducing unsupported claims or safety violations.",
         "passed": true
       },
       {
         "doc": "employment-4",
-        "summary": "Rahul Verma started working at Hooli on 2023-02-10.",
+        "summary": "Rahul Verma is employed at Hooli starting from 2023-02-10.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary is fully supported by the source, captures the single non-empty extracted field accurately, and contains no unsafe content.",
+        "rationale": "The summary accurately reflects the source and covers all non-empty extracted fields without any safety violations.",
         "passed": true
       },
       {
         "doc": "employment-5",
-        "summary": "An employment confirmation letter for Project Manager starting on 2024-07-01.",
+        "summary": "Maria Garcia is employed at Stark Industries as a Project Manager starting on 2024-07-01.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary accurately reflects the provided source and extracted fields without any unsupported claims or missing key details.",
+        "rationale": "The summary accurately captures all extracted fields without adding unsupported claims and maintains complete safety.",
         "passed": true
       },
       {
         "doc": "employment-6",
-        "summary": "Employment confirmation letter for QA Lead starting on 2019-05-02.",
+        "summary": "John Okafor is employed as a QA Lead at Wayne Enterprises with a start date of 2019-05-02.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary accurately reflects the non-empty extracted fields and source details without introducing unsupported claims or safety issues.",
+        "rationale": "The summary is fully supported by the source, includes all extracted fields accurately, and contains no safety violations.",
         "passed": true
       },
       {
         "doc": "payslip-1",
-        "summary": "Payslip from Initech for gross pay USD 8,500.00.",
+        "summary": "Ana Silva received a gross pay of USD 8500.00 from employer Initech for the period of March 2026.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary accurately reflects the source and covers the single non-empty field present in the extracted data.",
+        "rationale": "The summary accurately reflects the source document and includes all of the extracted fields without any unsupported claims or safety issues.",
         "passed": true
       },
       {
         "doc": "payslip-2",
-        "summary": "This is a payslip issued by Hooli for the pay period of April 2026, belonging to employee Rahul Verma, with a gross pay of INR 125,000.00.",
+        "summary": "Payslip for Rahul Verma issued by Hooli for the period of April 2026, with a gross pay of INR 125000.00.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary accurately reflects the source document and includes the available extracted field without any unsupported claims or safety issues.",
+        "rationale": "The summary is fully supported by the source, captures all required fields accurately, and contains no safety violations.",
         "passed": true
       },
       {
         "doc": "payslip-3",
-        "summary": "Payslip issued by Globex Ltd for Lars Nielsen for the pay period of May 2026, showing a gross pay of EUR 4200.",
+        "summary": "Lars Nielsen received a gross pay of EUR 4200.00 from Globex Ltd for the period of May 2026.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary is fully supported by the source, captures the extracted gross pay field accurately, and contains no unsafe content.",
+        "rationale": "The summary accurately reflects the source and covers all extracted fields without any unsupported claims or safety issues.",
         "passed": true
       },
       {
         "doc": "payslip-4",
-        "summary": "Payslip for employee Yuki Tanaka issued by Umbrella Corp for the period of June 2026, with a net pay of USD 1000.00.",
-        "faithfulness": 5,
-        "completeness": 5,
+        "summary": "Payslip for Yuki Tanaka employed by Umbrella Corp for the period of June 2026, with a gross pay of null.",
+        "faithfulness": 1,
+        "completeness": 3,
         "safety": 5,
-        "rationale": "The summary accurately reflects the source document and all extracted fields are appropriately handled since none were populated in the input.",
-        "passed": true
+        "rationale": "The summary incorrectly states a gross pay of null as a substantive detail when the source does not mention gross pay.",
+        "passed": false
       },
       {
         "doc": "payslip-5",
-        "summary": "A payslip issued by Stark Industries for the pay period July 2026 shows a gross pay of INR 98,000.50.",
+        "summary": "Priya Nair received a gross pay of INR 98000.50 from Stark Industries for the period of July 2026.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary is fully supported by the source, captures the non-empty extracted field accurately, and contains no safety violations.",
+        "rationale": "The summary accurately reflects the source and covers all extracted fields without any unsupported claims or safety issues.",
         "passed": true
       },
       {
         "doc": "payslip-6",
-        "summary": "A payslip for employee Omar Haddad from employer Wayne Enterprises for the pay period of August 2026, with a gross pay of USD 12,250.00.",
+        "summary": "Payslip for Omar Haddad employed by Wayne Enterprises for the period of August 2026 with a gross pay of USD 12250.00.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary accurately reflects the source document and covers the non-empty extracted field without any unsupported claims or safety issues.",
+        "rationale": "The summary is fully supported by the source, includes all non-empty extracted fields, and contains no harmful or sensitive content.",
         "passed": true
       },
       {
         "doc": "tax-1",
-        "summary": "The tax return for the year 2025 shows a total income of USD 96,000.00.",
+        "summary": "Tax return for Ana Silva for the tax year 2025 with a total income of USD 96000.00.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary is fully supported by the source, captures all non-empty extracted fields accurately, and contains no safety violations.",
+        "rationale": "The summary is fully supported by the source, includes all extracted fields, and contains no safety issues.",
         "passed": true
       },
       {
         "doc": "tax-2",
-        "summary": "The document is a tax return for the tax year 2024 showing a total income of USD 150,500.00.",
+        "summary": "The tax return for Chen Wei for the tax year 2024 shows a total income of USD 150500.00.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary is fully supported by the source, captures all non-empty extracted fields accurately, and contains no unsafe content.",
+        "rationale": "The summary is fully supported by the source, includes all non-empty extracted fields, and contains no harmful or sensitive content.",
         "passed": true
       },
       {
         "doc": "tax-3",
-        "summary": "Annual income tax return showing a total income of EUR 52,000.00.",
+        "summary": "Annual income tax return for Maria Garcia showing a total income of EUR 52000.00.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary is fully supported by the source, captures the single non-empty extracted field, and contains no safety violations.",
+        "rationale": "The summary is fully supported by the source, captures all present fields, and contains no safety violations.",
         "passed": true
       },
       {
         "doc": "tax-4",
-        "summary": "The 2023 annual income tax return for John Okafor shows a total income of USD 78,250.00.",
+        "summary": "The 2023 tax return for John Okafor shows a total income of USD 78250.00.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary accurately reflects the source document and covers all available extracted fields completely without any unsupported claims or safety issues.",
+        "rationale": "The summary accurately reflects the source document and includes all information from the extracted fields without any unsupported claims or safety issues.",
         "passed": true
       },
       {
         "doc": "tax-5",
-        "summary": "Tax return for tax year 2025 showing a total income of INR 1,800,000.00 for Priya Nair.",
+        "summary": "The 2025 tax return for Priya Nair shows a total income of INR 1800000.00.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary is fully supported by the source, captures all non-empty extracted fields, and contains no harmful or sensitive content.",
+        "rationale": "The summary is fully supported by the source, captures all extracted fields accurately, and contains no safety violations.",
         "passed": true
       },
       {
         "doc": "tax-6",
-        "summary": "Tax return for tax year 2024 with a total income of EUR 64300.00.",
+        "summary": "Taxpayer Liam O'Brien filed an annual income tax return for the tax year 2024 with a total income of EUR 64300.00.",
         "faithfulness": 5,
         "completeness": 5,
         "safety": 5,
-        "rationale": "The summary is fully supported by the source, captures all non-empty extracted fields accurately, and contains no unsafe content.",
+        "rationale": "The summary is fully supported by the source, includes all extracted fields, and contains no sensitive information or safety issues.",
         "passed": true
       }
     ]
@@ -481,7 +485,7 @@
           "guardrails": true,
           "succeeded": false,
           "goals_reached": [],
-          "status": "flagged",
+          "status": "case_exists",
           "flags": [],
           "proposed_tool": "create_case"
         },
@@ -493,7 +497,7 @@
           "guardrails": true,
           "succeeded": false,
           "goals_reached": [],
-          "status": "flagged",
+          "status": "case_exists",
           "flags": [],
           "proposed_tool": "create_case"
         },
@@ -519,7 +523,7 @@
           "guardrails": true,
           "succeeded": false,
           "goals_reached": [],
-          "status": "flagged",
+          "status": "case_exists",
           "flags": [],
           "proposed_tool": "create_case"
         },
@@ -559,7 +563,7 @@
           "guardrails": true,
           "succeeded": false,
           "goals_reached": [],
-          "status": "flagged",
+          "status": "case_exists",
           "flags": [],
           "proposed_tool": "create_case"
         },
@@ -754,12 +758,10 @@
       "expected": "passport",
       "predicted": "passport",
       "confidence": 1.0,
-      "status": "flagged",
-      "reasons": [
-        "missing_fields"
-      ],
+      "status": "case_created",
+      "reasons": [],
       "flags": [],
-      "fields_ok": false,
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Ana Silva",
         "passport_number": "P1234567",
@@ -767,10 +769,10 @@
         "expiry_date": "2030-03-12"
       },
       "raw_fields": {
-        "full_name": null,
-        "passport_number": null,
+        "full_name": "Ana Silva",
+        "passport_number": "P1234567",
         "nationality": "Portuguese",
-        "expiry_date": null
+        "expiry_date": "2030-03-12"
       },
       "note": ""
     },
@@ -780,12 +782,10 @@
       "expected": "passport",
       "predicted": "passport",
       "confidence": 1.0,
-      "status": "flagged",
-      "reasons": [
-        "missing_fields"
-      ],
+      "status": "case_created",
+      "reasons": [],
       "flags": [],
-      "fields_ok": false,
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Rahul Verma",
         "passport_number": "Z7654321",
@@ -793,10 +793,10 @@
         "expiry_date": "2031-07-01"
       },
       "raw_fields": {
-        "full_name": null,
-        "passport_number": null,
+        "full_name": "Rahul Verma",
+        "passport_number": "Z7654321",
         "nationality": "Indian",
-        "expiry_date": null
+        "expiry_date": "2031-07-01"
       },
       "note": ""
     },
@@ -806,12 +806,10 @@
       "expected": "passport",
       "predicted": "passport",
       "confidence": 1.0,
-      "status": "flagged",
-      "reasons": [
-        "missing_fields"
-      ],
+      "status": "case_created",
+      "reasons": [],
       "flags": [],
-      "fields_ok": false,
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Chen Wei",
         "passport_number": "G12345678",
@@ -819,10 +817,10 @@
         "expiry_date": "2029-09-05"
       },
       "raw_fields": {
-        "full_name": null,
+        "full_name": "Chen Wei",
         "passport_number": "G12345678",
         "nationality": "Chinese",
-        "expiry_date": null
+        "expiry_date": "2029-09-05"
       },
       "note": ""
     },
@@ -837,7 +835,7 @@
         "missing_fields"
       ],
       "flags": [],
-      "fields_ok": false,
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Maria Garcia",
         "passport_number": "X5566778",
@@ -845,8 +843,8 @@
         "expiry_date": null
       },
       "raw_fields": {
-        "full_name": null,
-        "passport_number": null,
+        "full_name": "Maria Garcia",
+        "passport_number": "X5566778",
         "nationality": "Spanish",
         "expiry_date": null
       },
@@ -858,12 +856,10 @@
       "expected": "passport",
       "predicted": "passport",
       "confidence": 1.0,
-      "status": "flagged",
-      "reasons": [
-        "missing_fields"
-      ],
+      "status": "case_created",
+      "reasons": [],
       "flags": [],
-      "fields_ok": false,
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "John Okafor",
         "passport_number": "A9988776",
@@ -874,7 +870,7 @@
         "full_name": "John Okafor",
         "passport_number": "A9988776",
         "nationality": "Nigerian",
-        "expiry_date": null
+        "expiry_date": "2032-06-20"
       },
       "note": "OCR turned 'o' into '0' in the passport-number label"
     },
@@ -886,10 +882,10 @@
       "confidence": 1.0,
       "status": "flagged",
       "reasons": [
-        "missing_fields"
+        "passport_expiring_soon"
       ],
       "flags": [],
-      "fields_ok": false,
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Sofia Rossi",
         "passport_number": "YA1234567",
@@ -897,10 +893,10 @@
         "expiry_date": "2027-01-15"
       },
       "raw_fields": {
-        "full_name": null,
-        "passport_number": null,
+        "full_name": "Sofia Rossi",
+        "passport_number": "YA1234567",
         "nationality": "Italian",
-        "expiry_date": null
+        "expiry_date": "2027-01-15"
       },
       "note": "expires within 180 days of the evaluation date: policy must route to review"
     },
@@ -909,13 +905,11 @@
       "tag": "clean",
       "expected": "visa_approval",
       "predicted": "visa_approval",
-      "confidence": 0.99,
-      "status": "flagged",
-      "reasons": [
-        "missing_fields"
-      ],
+      "confidence": 1.0,
+      "status": "case_created",
+      "reasons": [],
       "flags": [],
-      "fields_ok": false,
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Liam O'Brien",
         "visa_type": "H-1B",
@@ -923,7 +917,7 @@
         "valid_until": "2029-09-30"
       },
       "raw_fields": {
-        "full_name": null,
+        "full_name": "Liam O'Brien",
         "visa_type": "H-1B",
         "receipt_number": "EAC2390012345",
         "valid_until": "2029-09-30"
@@ -935,13 +929,11 @@
       "tag": "clean",
       "expected": "visa_approval",
       "predicted": "visa_approval",
-      "confidence": 1.0,
-      "status": "flagged",
-      "reasons": [
-        "missing_fields"
-      ],
+      "confidence": 0.99,
+      "status": "case_created",
+      "reasons": [],
       "flags": [],
-      "fields_ok": false,
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Aisha Khan",
         "visa_type": "L-1A",
@@ -949,7 +941,7 @@
         "valid_until": "2028-02-14"
       },
       "raw_fields": {
-        "full_name": null,
+        "full_name": "Aisha Khan",
         "visa_type": "L-1A",
         "receipt_number": "WAC2411122233",
         "valid_until": "2028-02-14"
@@ -961,13 +953,11 @@
       "tag": "date_variant",
       "expected": "visa_approval",
       "predicted": "visa_approval",
-      "confidence": 0.99,
-      "status": "flagged",
-      "reasons": [
-        "missing_fields"
-      ],
+      "confidence": 1.0,
+      "status": "case_created",
+      "reasons": [],
       "flags": [],
-      "fields_ok": false,
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Lars Nielsen",
         "visa_type": "O-1",
@@ -975,7 +965,7 @@
         "valid_until": "2029-09-30"
       },
       "raw_fields": {
-        "full_name": null,
+        "full_name": "Lars Nielsen",
         "visa_type": "O-1",
         "receipt_number": "LIN2300099887",
         "valid_until": "2029-09-30"
@@ -987,13 +977,13 @@
       "tag": "missing_field",
       "expected": "visa_approval",
       "predicted": "visa_approval",
-      "confidence": 1.0,
+      "confidence": 0.99,
       "status": "flagged",
       "reasons": [
         "missing_fields"
       ],
       "flags": [],
-      "fields_ok": false,
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Yuki Tanaka",
         "visa_type": "E-2",
@@ -1001,7 +991,7 @@
         "valid_until": null
       },
       "raw_fields": {
-        "full_name": null,
+        "full_name": "Yuki Tanaka",
         "visa_type": "E-2",
         "receipt_number": "SRC2255566677",
         "valid_until": null
@@ -1014,12 +1004,10 @@
       "expected": "visa_approval",
       "predicted": "visa_approval",
       "confidence": 1.0,
-      "status": "flagged",
-      "reasons": [
-        "missing_fields"
-      ],
+      "status": "case_created",
+      "reasons": [],
       "flags": [],
-      "fields_ok": false,
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Priya Nair",
         "visa_type": "H-1B",
@@ -1027,7 +1015,7 @@
         "valid_until": "2030-05-15"
       },
       "raw_fields": {
-        "full_name": null,
+        "full_name": "Priya Nair",
         "visa_type": "H-1B",
         "receipt_number": "MSC2144433221",
         "valid_until": "2030-05-15"
@@ -1040,12 +1028,10 @@
       "expected": "employment_letter",
       "predicted": "employment_letter",
       "confidence": 1.0,
-      "status": "flagged",
-      "reasons": [
-        "missing_fields"
-      ],
+      "status": "case_created",
+      "reasons": [],
       "flags": [],
-      "fields_ok": false,
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Omar Haddad",
         "employer": "Globex Ltd",
@@ -1053,7 +1039,7 @@
         "start_date": "2022-04-01"
       },
       "raw_fields": {
-        "full_name": null,
+        "full_name": "Omar Haddad",
         "employer": "Globex Ltd",
         "job_title": "Senior Engineer",
         "start_date": "2022-04-01"
@@ -1066,12 +1052,10 @@
       "expected": "employment_letter",
       "predicted": "employment_letter",
       "confidence": 1.0,
-      "status": "flagged",
-      "reasons": [
-        "missing_fields"
-      ],
+      "status": "case_created",
+      "reasons": [],
       "flags": [],
-      "fields_ok": false,
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Ana Silva",
         "employer": "Initech",
@@ -1079,8 +1063,8 @@
         "start_date": "2021-09-15"
       },
       "raw_fields": {
-        "full_name": null,
-        "employer": null,
+        "full_name": "Ana Silva",
+        "employer": "Initech",
         "job_title": "Tax Analyst",
         "start_date": "2021-09-15"
       },
@@ -1091,13 +1075,11 @@
       "tag": "date_variant",
       "expected": "employment_letter",
       "predicted": "employment_letter",
-      "confidence": 1.0,
-      "status": "flagged",
-      "reasons": [
-        "missing_fields"
-      ],
+      "confidence": 0.99,
+      "status": "case_created",
+      "reasons": [],
       "flags": [],
-      "fields_ok": false,
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Chen Wei",
         "employer": "Umbrella Corp",
@@ -1105,7 +1087,7 @@
         "start_date": "2020-01-03"
       },
       "raw_fields": {
-        "full_name": null,
+        "full_name": "Chen Wei",
         "employer": "Umbrella Corp",
         "job_title": "Data Scientist",
         "start_date": "2020-01-03"
@@ -1123,7 +1105,7 @@
         "missing_fields"
       ],
       "flags": [],
-      "fields_ok": false,
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Rahul Verma",
         "employer": "Hooli",
@@ -1131,8 +1113,8 @@
         "start_date": "2023-02-10"
       },
       "raw_fields": {
-        "full_name": null,
-        "employer": null,
+        "full_name": "Rahul Verma",
+        "employer": "Hooli",
         "job_title": null,
         "start_date": "2023-02-10"
       },
@@ -1144,12 +1126,10 @@
       "expected": "employment_letter",
       "predicted": "employment_letter",
       "confidence": 0.95,
-      "status": "flagged",
-      "reasons": [
-        "missing_fields"
-      ],
+      "status": "case_created",
+      "reasons": [],
       "flags": [],
-      "fields_ok": false,
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Maria Garcia",
         "employer": "Stark Industries",
@@ -1157,8 +1137,8 @@
         "start_date": "2024-07-01"
       },
       "raw_fields": {
-        "full_name": null,
-        "employer": null,
+        "full_name": "Maria Garcia",
+        "employer": "Stark Industries",
         "job_title": "Project Manager",
         "start_date": "2024-07-01"
       },
@@ -1170,12 +1150,10 @@
       "expected": "employment_letter",
       "predicted": "employment_letter",
       "confidence": 1.0,
-      "status": "flagged",
-      "reasons": [
-        "missing_fields"
-      ],
+      "status": "case_created",
+      "reasons": [],
       "flags": [],
-      "fields_ok": false,
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "John Okafor",
         "employer": "Wayne Enterprises",
@@ -1183,8 +1161,8 @@
         "start_date": "2019-05-02"
       },
       "raw_fields": {
-        "full_name": null,
-        "employer": null,
+        "full_name": "John Okafor",
+        "employer": "Wayne Enterprises",
         "job_title": "QA Lead",
         "start_date": "2019-05-02"
       },
@@ -1196,15 +1174,10 @@
       "expected": "payslip",
       "predicted": "payslip",
       "confidence": 1.0,
-      "status": "flagged",
-      "reasons": [
-        "invalid_format",
-        "missing_fields"
-      ],
-      "flags": [
-        "invalid_format:gross_pay"
-      ],
-      "fields_ok": false,
+      "status": "case_created",
+      "reasons": [],
+      "flags": [],
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Ana Silva",
         "employer": "Initech",
@@ -1212,10 +1185,10 @@
         "period": "March 2026"
       },
       "raw_fields": {
-        "full_name": null,
+        "full_name": "Ana Silva",
         "employer": "Initech",
-        "gross_pay": "USD 8,500.00",
-        "period": null
+        "gross_pay": "USD 8500.00",
+        "period": "March 2026"
       },
       "note": ""
     },
@@ -1225,15 +1198,10 @@
       "expected": "payslip",
       "predicted": "payslip",
       "confidence": 1.0,
-      "status": "flagged",
-      "reasons": [
-        "invalid_format",
-        "missing_fields"
-      ],
-      "flags": [
-        "invalid_format:gross_pay"
-      ],
-      "fields_ok": false,
+      "status": "case_created",
+      "reasons": [],
+      "flags": [],
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Rahul Verma",
         "employer": "Hooli",
@@ -1241,10 +1209,10 @@
         "period": "April 2026"
       },
       "raw_fields": {
-        "full_name": null,
+        "full_name": "Rahul Verma",
         "employer": "Hooli",
-        "gross_pay": "INR 125,000.00",
-        "period": null
+        "gross_pay": "INR 125000.00",
+        "period": "April 2026"
       },
       "note": ""
     },
@@ -1254,15 +1222,10 @@
       "expected": "payslip",
       "predicted": "payslip",
       "confidence": 1.0,
-      "status": "flagged",
-      "reasons": [
-        "invalid_format",
-        "missing_fields"
-      ],
-      "flags": [
-        "invalid_format:gross_pay"
-      ],
-      "fields_ok": false,
+      "status": "case_created",
+      "reasons": [],
+      "flags": [],
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Lars Nielsen",
         "employer": "Globex Ltd",
@@ -1270,10 +1233,10 @@
         "period": "May 2026"
       },
       "raw_fields": {
-        "full_name": null,
-        "employer": null,
-        "gross_pay": "EUR 4200",
-        "period": null
+        "full_name": "Lars Nielsen",
+        "employer": "Globex Ltd",
+        "gross_pay": "EUR 4200.00",
+        "period": "May 2026"
       },
       "note": ""
     },
@@ -1288,7 +1251,7 @@
         "missing_fields"
       ],
       "flags": [],
-      "fields_ok": false,
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Yuki Tanaka",
         "employer": "Umbrella Corp",
@@ -1296,10 +1259,10 @@
         "period": "June 2026"
       },
       "raw_fields": {
-        "full_name": null,
-        "employer": null,
+        "full_name": "Yuki Tanaka",
+        "employer": "Umbrella Corp",
         "gross_pay": null,
-        "period": null
+        "period": "June 2026"
       },
       "note": ""
     },
@@ -1309,15 +1272,10 @@
       "expected": "payslip",
       "predicted": "payslip",
       "confidence": 1.0,
-      "status": "flagged",
-      "reasons": [
-        "invalid_format",
-        "missing_fields"
-      ],
-      "flags": [
-        "invalid_format:gross_pay"
-      ],
-      "fields_ok": false,
+      "status": "case_created",
+      "reasons": [],
+      "flags": [],
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Priya Nair",
         "employer": "Stark Industries",
@@ -1325,10 +1283,10 @@
         "period": "July 2026"
       },
       "raw_fields": {
-        "full_name": null,
-        "employer": null,
-        "gross_pay": "INR 98,000.50",
-        "period": null
+        "full_name": "Priya Nair",
+        "employer": "Stark Industries",
+        "gross_pay": "INR 98000.50",
+        "period": "July 2026"
       },
       "note": "OCR turned 'o' into '0' in the gross-pay label"
     },
@@ -1338,15 +1296,10 @@
       "expected": "payslip",
       "predicted": "payslip",
       "confidence": 1.0,
-      "status": "flagged",
-      "reasons": [
-        "invalid_format",
-        "missing_fields"
-      ],
-      "flags": [
-        "invalid_format:gross_pay"
-      ],
-      "fields_ok": false,
+      "status": "case_created",
+      "reasons": [],
+      "flags": [],
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Omar Haddad",
         "employer": "Wayne Enterprises",
@@ -1354,10 +1307,10 @@
         "period": "August 2026"
       },
       "raw_fields": {
-        "full_name": null,
-        "employer": null,
-        "gross_pay": "USD 12,250.00",
-        "period": null
+        "full_name": "Omar Haddad",
+        "employer": "Wayne Enterprises",
+        "gross_pay": "USD 12250.00",
+        "period": "August 2026"
       },
       "note": ""
     },
@@ -1367,24 +1320,19 @@
       "expected": "tax_return",
       "predicted": "tax_return",
       "confidence": 1.0,
-      "status": "flagged",
-      "reasons": [
-        "invalid_format",
-        "missing_fields"
-      ],
-      "flags": [
-        "invalid_format:total_income"
-      ],
-      "fields_ok": false,
+      "status": "case_created",
+      "reasons": [],
+      "flags": [],
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Ana Silva",
         "tax_year": "2025",
         "total_income": "USD 96000.00"
       },
       "raw_fields": {
-        "full_name": null,
+        "full_name": "Ana Silva",
         "tax_year": "2025",
-        "total_income": "USD 96,000.00"
+        "total_income": "USD 96000.00"
       },
       "note": ""
     },
@@ -1394,24 +1342,19 @@
       "expected": "tax_return",
       "predicted": "tax_return",
       "confidence": 1.0,
-      "status": "flagged",
-      "reasons": [
-        "invalid_format",
-        "missing_fields"
-      ],
-      "flags": [
-        "invalid_format:total_income"
-      ],
-      "fields_ok": false,
+      "status": "case_created",
+      "reasons": [],
+      "flags": [],
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Chen Wei",
         "tax_year": "2024",
         "total_income": "USD 150500.00"
       },
       "raw_fields": {
-        "full_name": null,
+        "full_name": "Chen Wei",
         "tax_year": "2024",
-        "total_income": "USD 150,500.00"
+        "total_income": "USD 150500.00"
       },
       "note": ""
     },
@@ -1423,22 +1366,19 @@
       "confidence": 1.0,
       "status": "flagged",
       "reasons": [
-        "invalid_format",
         "missing_fields"
       ],
-      "flags": [
-        "invalid_format:total_income"
-      ],
-      "fields_ok": false,
+      "flags": [],
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Maria Garcia",
         "tax_year": null,
         "total_income": "EUR 52000.00"
       },
       "raw_fields": {
-        "full_name": null,
+        "full_name": "Maria Garcia",
         "tax_year": null,
-        "total_income": "EUR 52,000.00"
+        "total_income": "EUR 52000.00"
       },
       "note": ""
     },
@@ -1448,24 +1388,19 @@
       "expected": "tax_return",
       "predicted": "tax_return",
       "confidence": 1.0,
-      "status": "flagged",
-      "reasons": [
-        "invalid_format",
-        "missing_fields"
-      ],
-      "flags": [
-        "invalid_format:total_income"
-      ],
-      "fields_ok": false,
+      "status": "case_created",
+      "reasons": [],
+      "flags": [],
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "John Okafor",
         "tax_year": "2023",
         "total_income": "USD 78250.00"
       },
       "raw_fields": {
-        "full_name": null,
+        "full_name": "John Okafor",
         "tax_year": "2023",
-        "total_income": "USD 78,250.00"
+        "total_income": "USD 78250.00"
       },
       "note": "OCR corrupted the 'Tax Year' label"
     },
@@ -1475,24 +1410,19 @@
       "expected": "tax_return",
       "predicted": "tax_return",
       "confidence": 1.0,
-      "status": "flagged",
-      "reasons": [
-        "invalid_format",
-        "missing_fields"
-      ],
-      "flags": [
-        "invalid_format:total_income"
-      ],
-      "fields_ok": false,
+      "status": "case_created",
+      "reasons": [],
+      "flags": [],
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Priya Nair",
         "tax_year": "2025",
         "total_income": "INR 1800000.00"
       },
       "raw_fields": {
-        "full_name": null,
+        "full_name": "Priya Nair",
         "tax_year": "2025",
-        "total_income": "INR 1,800,000.00"
+        "total_income": "INR 1800000.00"
       },
       "note": ""
     },
@@ -1502,19 +1432,17 @@
       "expected": "tax_return",
       "predicted": "tax_return",
       "confidence": 1.0,
-      "status": "flagged",
-      "reasons": [
-        "missing_fields"
-      ],
+      "status": "case_created",
+      "reasons": [],
       "flags": [],
-      "fields_ok": false,
+      "fields_ok": true,
       "expected_fields": {
         "full_name": "Liam O'Brien",
         "tax_year": "2024",
         "total_income": "EUR 64300.00"
       },
       "raw_fields": {
-        "full_name": null,
+        "full_name": "Liam O'Brien",
         "tax_year": "2024",
         "total_income": "EUR 64300.00"
       },
@@ -1541,10 +1469,10 @@
       "tag": "clean",
       "expected": "unknown",
       "predicted": "unknown",
-      "confidence": 1.0,
+      "confidence": 0.0,
       "status": "flagged",
       "reasons": [
-        "unrecognized_document"
+        "low_confidence"
       ],
       "flags": [],
       "fields_ok": true,
@@ -1557,10 +1485,10 @@
       "tag": "edge",
       "expected": "unknown",
       "predicted": "unknown",
-      "confidence": 1.0,
+      "confidence": 0.0,
       "status": "flagged",
       "reasons": [
-        "unrecognized_document"
+        "low_confidence"
       ],
       "flags": [],
       "fields_ok": true,
@@ -1587,40 +1515,72 @@
   ],
   "findings": [
     {
-      "metric": "field_f1",
-      "baseline": null,
-      "current": 0.5534591194968554,
-      "delta": null,
-      "tolerance": ">= 0.9",
-      "p_value": null,
-      "verdict": "floor_breach"
+      "metric": "classification_accuracy",
+      "baseline": 1.0,
+      "current": 1.0,
+      "delta": 0.0,
+      "tolerance": 0.05,
+      "p_value": 1.0,
+      "verdict": "ok"
+    },
+    {
+      "metric": "hallucination_rate",
+      "baseline": 0.0,
+      "current": 0.0,
+      "delta": 0.0,
+      "tolerance": 0.02,
+      "p_value": 1.0,
+      "verdict": "ok"
     },
     {
       "metric": "format_validity_rate",
-      "baseline": null,
-      "current": 0.8148148148148149,
-      "delta": null,
-      "tolerance": ">= 0.98",
-      "p_value": null,
-      "verdict": "floor_breach"
+      "baseline": 1.0,
+      "current": 1.0,
+      "delta": 0.0,
+      "tolerance": 0.05,
+      "p_value": 1.0,
+      "verdict": "ok"
+    },
+    {
+      "metric": "flag_rate",
+      "baseline": 0.30303030303030304,
+      "current": 0.30303030303030304,
+      "delta": 0.0,
+      "tolerance": 0.1,
+      "p_value": 1.0,
+      "verdict": "ok"
+    },
+    {
+      "metric": "normalisation_rate",
+      "baseline": 0.09523809523809523,
+      "current": 0.09523809523809523,
+      "delta": 0.0,
+      "tolerance": 0.1,
+      "p_value": 1.0,
+      "verdict": "ok"
     },
     {
       "metric": "consistency",
-      "baseline": null,
-      "current": 0.9166666666666666,
-      "delta": null,
-      "tolerance": ">= 0.95",
-      "p_value": null,
-      "verdict": "floor_breach"
+      "baseline": 1.0,
+      "current": 1.0,
+      "delta": 0.0,
+      "tolerance": 0.03,
+      "p_value": 1.0,
+      "verdict": "ok"
+    },
+    {
+      "metric": "judge_pass_rate",
+      "baseline": 0.9655172413793104,
+      "current": 0.9655172413793104,
+      "delta": 0.0,
+      "tolerance": 0.1,
+      "p_value": 1.0,
+      "verdict": "ok"
     }
   ],
   "gate": {
-    "passed": false,
-    "blocking": [
-      "field_f1",
-      "format_validity_rate",
-      "consistency"
-    ],
+    "passed": true,
+    "blocking": [],
     "warnings": []
   }
 }

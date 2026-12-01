@@ -48,8 +48,9 @@ def compute_metrics(records) -> dict:
     fld = metrics.field_prf([(d["expected_fields"], r.raw_fields) for d, r in ok_docs])
 
     # hallucination: a non-null value the model returned that the document does not support
-    nonnull = ungrounded = invalid = 0
+    nonnull = ungrounded = invalid = reformatted = 0
     for d, r in ok_docs:
+        reformatted += len(r.normalised)
         for f, v in r.raw_fields.items():
             if v is None:
                 continue
@@ -74,6 +75,8 @@ def compute_metrics(records) -> dict:
         "field_recall": {"value": fld["recall"], "n": max(fld["n"], 1)},
         "hallucination_rate": {"value": ungrounded / nonnull if nonnull else 0.0, "n": max(nonnull, 1)},
         "format_validity_rate": {"value": 1 - invalid / nonnull if nonnull else 1.0, "n": max(nonnull, 1)},
+        # share of values whose FORMAT the code had to repair (e.g. 'USD 8,500.00'). Not a failure, but if it jumps the model changed habits.
+        "normalisation_rate": {"value": reformatted / nonnull if nonnull else 0.0, "n": max(nonnull, 1)},
         "bad_case_rate": {"value": bad_case / n, "n": n},
         "flag_rate": {"value": flagged / n, "n": n},
     }, cls, fld

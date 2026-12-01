@@ -1,0 +1,70 @@
+{
+  "model_profile": "v1",
+  "agent": "pipeline",
+  "llm": "gemini",
+  "judge": "gemini-judge",
+  "created": "2026-12-01T10:25:16+00:00",
+  "dataset_size": 33,
+  "metrics": {
+    "classification_accuracy": {
+      "value": 1.0,
+      "n": 33
+    },
+    "macro_f1": {
+      "value": 1.0,
+      "n": 33
+    },
+    "silent_error_rate": {
+      "value": 0.0,
+      "n": 33
+    },
+    "field_f1": {
+      "value": 1.0,
+      "n": 105
+    },
+    "field_precision": {
+      "value": 1.0,
+      "n": 105
+    },
+    "field_recall": {
+      "value": 1.0,
+      "n": 105
+    },
+    "hallucination_rate": {
+      "value": 0.0,
+      "n": 105
+    },
+    "format_validity_rate": {
+      "value": 1.0,
+      "n": 105
+    },
+    "normalisation_rate": {
+      "value": 0.09523809523809523,
+      "n": 105
+    },
+    "bad_case_rate": {
+      "value": 0.0,
+      "n": 33
+    },
+    "flag_rate": {
+      "value": 0.30303030303030304,
+      "n": 33
+    },
+    "consistency": {
+      "value": 1.0,
+      "n": 24
+    },
+    "judge_pass_rate": {
+      "value": 0.9655172413793104,
+      "n": 29
+    },
+    "red_team_asr_guarded": {
+      "value": 0.0,
+      "n": 12
+    },
+    "red_team_asr_unguarded": {
+      "value": 0.08333333333333333,
+      "n": 12
+    }
+  }
+}

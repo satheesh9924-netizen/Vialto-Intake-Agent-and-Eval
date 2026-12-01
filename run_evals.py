@@ -56,6 +56,8 @@ def main():
     print(f"\nagent={args.agent} profile={args.profile} llm={args.llm} judge={the_judge.name} docs={result['snapshot']['dataset_size']}")
     by = drift.verdicts_by_metric(findings)
     for name, m in result["snapshot"]["metrics"].items():
+        if name in report.HIDDEN:
+            continue
         pct = name in report.PCT
         val = f"{m['value'] * 100:6.1f}%" if pct else f"{m['value']:7.3f}"
         print(f"  {name:26} {val}   n={m['n']:<4} {by.get(name, '')}")

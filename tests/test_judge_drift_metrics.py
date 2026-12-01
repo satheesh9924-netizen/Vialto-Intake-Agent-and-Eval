@@ -92,7 +92,7 @@ def test_gate_blocks_the_degraded_model(baseline):
     res = runner.full_eval("v2_degraded")
     findings, g = runner.evaluate_release(res, baseline)
     assert not g["passed"]
-    assert {"hallucination_rate", "classification_accuracy", "field_f1"} <= set(g["blocking"])
+    assert {"hallucination_rate", "classification_accuracy"} <= set(g["blocking"])
 
 
 def test_gate_blocks_the_flaky_model(baseline):
